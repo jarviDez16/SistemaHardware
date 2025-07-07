@@ -649,72 +649,142 @@ public class servicioController {
         }
     }
 
+    // @RequestMapping("/ficha-tecnica/{id_servicio}")
+    // public String fichatecnica(Model model , @PathVariable Long id_servicio, RedirectAttributes flash, HttpServletRequest request ){
+        
+    //      if (request.getSession().getAttribute("persona") != null) {
+    //         Servicio servicio = servicioService.findOne(id_servicio);
+    //         Usuario usuario = (Usuario) request.getSession().getAttribute("usuario");
+
+    //         if (servicio.getQr_servicio() == null) {
+    //             // Generar QR solo si no existe
+    //             try {
+    //                 // Fecha del servicio
+    //                 SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
+    //                 String formattedDate = formatter.format(servicio.getFecha_recepcion());
+    
+    //                 // Texto QR
+    //                 String contenidoQR = "Autorizado por: ING.LUIS ENRIQUE VILLCA MAMANI\n" +
+    //                                      "Cargo:JEFE a.i UNIDAD DE SISTEMAS DE INFORMACIÓN Y COMUNICACIÓN\n" +
+    //                                      "Fecha: " + formattedDate;
+    
+    //                 // Ruta donde se guarda el QR
+    //                 Path rootPath = Paths.get("uploads_servicio");
+    //                 Path rootAbsolutePath = rootPath.toAbsolutePath();
+    //                 if (!Files.exists(rootPath)) {
+    //                     Files.createDirectories(rootPath);
+    //                 }
+    
+    //                 String nombreArchivoQR = "QR_servicio_" + servicio.getId_servicio();
+    //                 String rutaQR = rootAbsolutePath + "//" + nombreArchivoQR + ".png";
+    
+    //                 // Generar QR (asumimos que tienes una clase utilitaria como Metodos con QR2)
+    //                 Metodos metodos = new Metodos();
+    //                 metodos.QR2(contenidoQR, rutaQR);
+    
+    //                 // Guardar nombre del QR en el servicio
+    //                 servicio.setQr_servicio(nombreArchivoQR);
+    //                 servicioService.save(servicio);
+                    
+    //             } catch (Exception e) {
+    //                 System.err.println("Error generando QR: " + e.getMessage());
+    //             }
+    //         }
+
+    //         if (servicio.getQr_verificacion() == null) {
+    //             try {
+    //                 String contenidoQR = "Verificado por el Ing. "+usuario.getPersona().getNombre()+" "+usuario.getPersona().getAp_paterno()+" "+usuario.getPersona().getAp_paterno()+"\n" +
+    //                                     "Responsable División de Hardware";
+    //                 System.out.println(usuario.getPersona().getNombre()+" "+usuario.getPersona().getAp_paterno()+" "+usuario.getPersona().getAp_paterno());
+    //                 Path rootPath = Paths.get("uploads_servicio");
+    //                 Path rootAbsolutePath = rootPath.toAbsolutePath();
+    //                 if (!Files.exists(rootPath)) {
+    //                     Files.createDirectories(rootPath);
+    //                 }
+
+    //                 String nombreArchivoQRVerificacion = "QR_verificacion_" + servicio.getId_servicio();
+    //                 String rutaQR = rootAbsolutePath + "//" + nombreArchivoQRVerificacion + ".png";
+
+    //                 Metodos metodos = new Metodos();
+    //                 metodos.QR2(contenidoQR, rutaQR);
+
+    //                 servicio.setQr_verificacion(nombreArchivoQRVerificacion);
+    //                 servicioService.save(servicio);
+    //             } catch (Exception e) {
+    //                 System.err.println("Error generando QR de verificación: " + e.getMessage());
+    //             }
+    //         }
+
+	// 		model.addAttribute("servicio", servicioService.findOne(id_servicio));
+    //         model.addAttribute("usuarios", usuarioService.findAll());
+    //         return "ficha_tecnica";
+	// 	} else {
+	// 		return "redirect:/hardware/login";
+	// 	}
+    // }
+
     @RequestMapping("/ficha-tecnica/{id_servicio}")
     public String fichatecnica(Model model , @PathVariable Long id_servicio, RedirectAttributes flash, HttpServletRequest request ){
         
          if (request.getSession().getAttribute("persona") != null) {
             Servicio servicio = servicioService.findOne(id_servicio);
+            Usuario usuario = (Usuario) request.getSession().getAttribute("usuario");
 
-            if (servicio.getQr_servicio() == null) {
-                // Generar QR solo si no existe
-                try {
-                    // Fecha del servicio
-                    SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
-                    String formattedDate = formatter.format(servicio.getFecha_recepcion());
+            Path rootPath = Paths.get("uploads_servicio");
+            Path rootAbsolutePath = rootPath.toAbsolutePath();
+
+            try{
+                if (!Files.exists(rootAbsolutePath)) {
+                    Files.createDirectories(rootAbsolutePath);
+                }
+
+                // QR de Autorización (una sola vez para todos)
+                String nombreArchivoQRAutorizacion = "qr_autorizacion.png";
+                Path rutaQRAutorizacion = rootAbsolutePath.resolve(nombreArchivoQRAutorizacion);
+
+                if (servicio.getQr_servicio() == null) {
+                    if (!Files.exists(rutaQRAutorizacion)) {
+                        SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
+                        String formattedDate = formatter.format(servicio.getFecha_recepcion());
     
-                    // Texto QR
-                    String contenidoQR = "Autorizado por: ING.LUIS ENRIQUE VILLCA MAMANI\n" +
-                                         "Cargo:JEFE a.i UNIDAD DE SISTEMAS DE INFORMACIÓN Y COMUNICACIÓN\n" +
-                                         "Fecha: " + formattedDate;
+                        String contenidoQR = "Autorizado por: ING.LUIS ENRIQUE VILLCA MAMANI\n" +
+                                "Cargo: JEFE a.i UNIDAD DE SISTEMAS DE INFORMACIÓN Y COMUNICACIÓN\n" +
+                                "Fecha: " + formattedDate;
     
-                    // Ruta donde se guarda el QR
-                    Path rootPath = Paths.get("uploads_servicio");
-                    Path rootAbsolutePath = rootPath.toAbsolutePath();
-                    if (!Files.exists(rootPath)) {
-                        Files.createDirectories(rootPath);
+                        Metodos metodos = new Metodos();
+                        metodos.QR2(contenidoQR, rutaQRAutorizacion.toString());
                     }
     
-                    String nombreArchivoQR = "QR_servicio_" + servicio.getId_servicio();
-                    String rutaQR = rootAbsolutePath + "//" + nombreArchivoQR + ".png";
-    
-                    // Generar QR (asumimos que tienes una clase utilitaria como Metodos con QR2)
-                    Metodos metodos = new Metodos();
-                    metodos.QR2(contenidoQR, rutaQR);
-    
-                    // Guardar nombre del QR en el servicio
-                    servicio.setQr_servicio(nombreArchivoQR);
+                    servicio.setQr_servicio("qr_autorizacion");
                     servicioService.save(servicio);
-                    
-                } catch (Exception e) {
-                    System.err.println("Error generando QR: " + e.getMessage());
                 }
-            }
 
-            if (servicio.getQr_verificacion() == null) {
-                try {
-                    String contenidoQR = "Verificado por el Ing. Henry Montero Paredes\n" +
-                                        "Responsable División de Hardware";
+                // QR de Verificación del usuario (una vez por usuario)
 
-                    Path rootPath = Paths.get("uploads_servicio");
-                    Path rootAbsolutePath = rootPath.toAbsolutePath();
-                    if (!Files.exists(rootPath)) {
-                        Files.createDirectories(rootPath);
+                Long idUsuario = usuario.getId_usuario();
+                String nombreArchivoQRVerificacion = "qr_verificacion_" + idUsuario + ".png";
+                Path rutaQRVerificacion = rootAbsolutePath.resolve(nombreArchivoQRVerificacion);
+
+                if (servicio.getQr_verificacion() == null) {
+                    if (!Files.exists(rutaQRVerificacion)) {
+                        Persona p = usuario.getPersona();
+                        String contenidoQR = "Verificado por el Ing. " + p.getNombre() + " " + p.getAp_paterno() + " " + p.getAp_materno() + "\n" +
+                                "Responsable División de Hardware";
+
+                        Metodos metodos = new Metodos();
+                        metodos.QR2(contenidoQR, rutaQRVerificacion.toString());
                     }
 
-                    String nombreArchivoQRVerificacion = "QR_verificacion_" + servicio.getId_servicio();
-                    String rutaQR = rootAbsolutePath + "//" + nombreArchivoQRVerificacion + ".png";
-
-                    Metodos metodos = new Metodos();
-                    metodos.QR2(contenidoQR, rutaQR);
-
-                    servicio.setQr_verificacion(nombreArchivoQRVerificacion);
+                    servicio.setQr_verificacion("qr_verificacion_" + idUsuario);
                     servicioService.save(servicio);
-                } catch (Exception e) {
-                    System.err.println("Error generando QR de verificación: " + e.getMessage());
                 }
+
+
+            }catch (Exception e) {
+                System.err.println("Error al generar QR: " + e.getMessage());
             }
 
-			model.addAttribute("servicio", servicioService.findOne(id_servicio));
+			model.addAttribute("servicio", servicio);
             model.addAttribute("usuarios", usuarioService.findAll());
             return "ficha_tecnica";
 		} else {
@@ -919,6 +989,7 @@ public class servicioController {
             return "redirect:/hardware/login";
         }
     }
+
     @RequestMapping("/validar_servicio/{id_servicio}")
     public String Verificar_Servicio(Model model,@PathVariable long id_servicio,RedirectAttributes flash, HttpServletRequest request) throws FileNotFoundException, IOException{
             
