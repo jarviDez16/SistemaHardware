@@ -5,153 +5,262 @@
     <meta http-equiv="X-UA-Compatible" content="IE=Edge">
     <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
     <title>SATH - UAP</title>
-   <!-- Favicon-->
-   <link rel="icon" href="../../../../favicon.ico" type="image/x-icon">
 
-   <!-- Google Fonts -->
-   <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&subset=latin,cyrillic-ext" rel="stylesheet" type="text/css">
-   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" type="text/css">
-
-   <!-- Bootstrap Core Css -->
-   <link href="../../../../plugins/bootstrap/css/bootstrap.css" rel="stylesheet">
-    
-   <!-- Waves Effect Css -->
-   <link href="../../../../plugins/node-waves/waves.css" rel="stylesheet" />
-
-   <!-- Animation Css -->
-   <link href="../../../../plugins/animate-css/animate.css" rel="stylesheet" />
-
-    <!-- Colorpicker Css -->
+    <link rel="icon" href="../../../../favicon.ico" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&subset=latin,cyrillic-ext" rel="stylesheet"
+        type="text/css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" type="text/css">
+    <link href="../../../../plugins/bootstrap/css/bootstrap.css" rel="stylesheet">
+    <link href="../../../../plugins/node-waves/waves.css" rel="stylesheet" />
+    <link href="../../../../plugins/animate-css/animate.css" rel="stylesheet" />
     <link href="../../../../plugins/bootstrap-colorpicker/css/bootstrap-colorpicker.css" rel="stylesheet" />
-
-    <!-- Dropzone Css -->
     <link href="../../../../plugins/dropzone/dropzone.css" rel="stylesheet">
-
-     <!-- Bootstrap Spinner Css -->
-     <link href="../../../../plugins/jquery-spinner/css/bootstrap-spinner.css" rel="stylesheet">
-
-     <!-- Bootstrap Tagsinput Css -->
-     <link href="../../../../plugins/bootstrap-tagsinput/bootstrap-tagsinput.css" rel="stylesheet">
- 
-     <!-- Bootstrap Select Css -->
-     <link href="../../../../plugins/bootstrap-select/css/bootstrap-select.css" rel="stylesheet" />
- 
-     <!-- noUISlider Css -->
-     <link href="../../../../plugins/nouislider/nouislider.min.css" rel="stylesheet" />
-
-    <!-- Bootstrap Material Datetime Picker Css -->
-    <link href="../../../../plugins/bootstrap-material-datetimepicker/css/bootstrap-material-datetimepicker.css" rel="stylesheet" />
-
-    <!-- Bootstrap DatePicker Css -->
+    <link href="../../../../plugins/jquery-spinner/css/bootstrap-spinner.css" rel="stylesheet">
+    <link href="../../../../plugins/bootstrap-tagsinput/bootstrap-tagsinput.css" rel="stylesheet">
+    <link href="../../../../plugins/bootstrap-select/css/bootstrap-select.css" rel="stylesheet" />
+    <link href="../../../../plugins/nouislider/nouislider.min.css" rel="stylesheet" />
+    <link href="../../../../plugins/bootstrap-material-datetimepicker/css/bootstrap-material-datetimepicker.css"
+        rel="stylesheet" />
     <link href="../../../../plugins/bootstrap-datepicker/css/bootstrap-datepicker.css" rel="stylesheet" />
- 
-    <!-- Wait Me Css -->
     <link href="../../../../plugins/waitme/waitMe.css" rel="stylesheet" />
+    <link href="../../../../plugins/jquery-datatable/skin/bootstrap/css/dataTables.bootstrap.css" rel="stylesheet">
+    <link href="../../../../css/style.css" rel="stylesheet">
+    <link href="../../../../css/sweetalert2.min.css" rel="stylesheet">
+    <link href="../../../../css/themes/all-themes.css" rel="stylesheet" />
+    <link href="../../../../plugins/sweetalert/sweetalert.css" rel="stylesheet" />
 
-   <!-- JQuery DataTable Css -->
-   <link href="../../../../plugins/jquery-datatable/skin/bootstrap/css/dataTables.bootstrap.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 
-   <!-- Custom Css -->
-   <link href="../../../../css/style.css" rel="stylesheet">
-   <link href="../../../../css/sweetalert2.min.css" rel="stylesheet">
-
-   <!-- AdminBSB Themes. You can choose a theme from css/themes instead of get all themes -->
-   <link href="../../../../css/themes/all-themes.css" rel="stylesheet" />
-
-   <!-- Sweetalert Css -->
-   <link href="../../../../plugins/sweetalert/sweetalert.css" rel="stylesheet" />
-    <!-- Select2 CSS -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.3/css/select2.css" rel="stylesheet"/>
-    
 </head>
 <div th:if="${validado!=null}" th:fragment="alert" class="alert bg-green alert-dismissible" role="alert">
-    <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+    <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span
+            aria-hidden="true">&times;</span></button>
     <th:block th:text="${validado}"></th:block>
 </div>
 
 <div th:if="${validado_ != null}" th:fragment="alert3" class="alert bg-green alert-dismissible" role="alert">
-    <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+    <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span
+            aria-hidden="true">&times;</span></button>
     <th:block th:text="${validado_}"></th:block>
 </div>
 
 <div th:if="${succes2 != null}" th:fragment="alert4" class="alert bg-green alert-dismissible" role="alert">
-    <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+    <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span
+            aria-hidden="true">&times;</span></button>
     <th:block th:text="${succes2}"></th:block>
 </div>
 
 <div th:if="${succes!=null}" th:fragment="alert2" class="alert bg-red alert-dismissible" role="alert">
-    <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+    <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span
+            aria-hidden="true">&times;</span></button>
     <th:block th:text="${succes}"></th:block>
 </div>
 
 <nav th:fragment="nav" class="navbar">
     <div class="container-fluid">
         <div class="navbar-header">
-            <a href="javascript:void(0);" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse" aria-expanded="false"></a>
+            <a href="javascript:void(0);" class="navbar-toggle collapsed" data-toggle="collapse"
+                data-target="#navbar-collapse" aria-expanded="false"></a>
             <a href="javascript:void(0);" class="bars"></a>
             <a class="navbar-brand" th:href="${'../../../../hardware-servicio/inicio'}">SATH - UAP</a>
         </div>
     </div>
 </nav>
 
-<div th:fragment="modal_color" class="modal fade" id="mdModal" tabindex="-1" role="dialog">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content modal-col-indigo">
-            <div class="modal-header">
-                <h4 class="modal-title" id="defaultModalLabel">INGRESE CODIGO FUNCIONARIO</h4>
-            </div>
-            <form action="../../../../hardware-servicio/persona" method="post">
-            <div class="modal-body">
-                <div class="row clearfix">
-                    <div class="col-sm-12">
-                        <div class="form-group">
-                            <div class="form-line">
-                                <input type="text" rows="1" name="cod_persona" class="form-control no-resize"
-                                    placeholder="Descripcion..." style="text-transform:uppercase"
-                                    ></input>
+<div th:fragment="modales_persona">
+
+    <!-- MODAL PRINCIPAL: Registrar Persona -->
+    <div class="modal fade" id="mdModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content modal-col-indigo">
+                <div class="modal-header">
+                    <h4 class="modal-title">REGISTRAR NUEVA PERSONA</h4>
+                </div>
+                <form action="../../../../hardware-servicio/add_Persona" method="post" id="formPersona">
+                    <div class="modal-body">
+                        <div class="row clearfix">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label>Cédula de Identidad</label>
+                                    <div class="form-line">
+                                        <input type="text" name="ci" class="form-control" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label>Código Funcionario</label>
+                                    <div class="form-line">
+                                        <input type="text" name="cod_funcionario" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <label>Nombre(s)</label>
+                                    <div class="form-line">
+                                        <input type="text" name="nombre" class="form-control" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label>Apellido Paterno</label>
+                                    <div class="form-line">
+                                        <input type="text" name="ap_paterno" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label>Apellido Materno</label>
+                                    <div class="form-line">
+                                        <input type="text" name="ap_materno" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SELECT CARGO -->
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label>Cargo</label>
+                                    <div style="display:flex; gap:5px; align-items:flex-start;">
+                                        <div style="flex-grow:1;">
+                                            <select name="id_cargo" id="select_cargo" style="width:100%;">
+                                                <option value=""></option>
+                                                <option th:each="c : ${cargos}"
+                                                        th:value="${c.id_cargo}"
+                                                        th:text="${c.cargo}"></option>
+                                            </select>
+                                        </div>
+                                        <button type="button"
+                                                class="btn btn-primary waves-effect"
+                                                data-toggle="modal"
+                                                data-target="#modalNuevoCargo"
+                                                style="padding:6px 12px;">
+                                            <i class="material-icons">add</i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SELECT UNIDAD -->
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label>Unidad / Dirección / Oficina</label>
+                                    <div style="display:flex; gap:5px; align-items:flex-start;">
+                                        <div style="flex-grow:1;">
+                                            <select name="id_unidad" id="select_unidad" style="width:100%;">
+                                                <option value=""></option>
+                                                <option th:each="u : ${unidades}"
+                                                        th:value="${u.id_unidad}"
+                                                        th:text="${u.unidad}"></option>
+                                            </select>
+                                        </div>
+                                        <button type="button"
+                                                class="btn btn-primary waves-effect"
+                                                data-toggle="modal"
+                                                data-target="#modalNuevaUnidad"
+                                                style="padding:6px 12px;">
+                                            <i class="material-icons">add</i>
+                                        </button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-success waves-effect">GUARDAR PERSONA</button>
+                        <button type="button" class="btn btn-danger waves-effect" data-dismiss="modal">CERRAR</button>
+                    </div>
+                </form>
             </div>
-            <div class="modal-footer">
-                <button type="submit" class="btn btn-success waves-effect"> ENVIAR <i class="material-icons">check</i></button>
-                <button type="button" class="btn btn-danger waves-effect" data-dismiss="modal">CERRAR <i class="material-icons">close</i></button>
-            </div>
-            </form>
         </div>
     </div>
-</div>
-<script th:fragment="script_modal_persona">
-    document.getElementById('abrirModal').addEventListener('click', function() {
-            $('#mdModal').modal('show');
-        });
-</script>
+
+    <!-- SUB-MODAL: Nuevo Cargo (fuera de mdModal para evitar anidamiento real en el DOM) -->
+    <div class="modal fade" id="modalNuevoCargo" tabindex="-1" role="dialog" style="z-index:1060;">
+        <div class="modal-dialog modal-sm" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-blue">
+                    <h4 class="modal-title" style="color:white;">Registrar Nuevo Cargo</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Código del Cargo</label>
+                        <div class="form-line">
+                            <input type="text" id="nuevo_codigo_cargo" class="form-control" placeholder="Ej: DEV-01">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Nombre del Cargo</label>
+                        <div class="form-line">
+                            <input type="text" id="nuevo_nombre_cargo" class="form-control" placeholder="Ej: Desarrollador">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success waves-effect" onclick="guardarCargoAjax()">GUARDAR</button>
+                    <button type="button" class="btn btn-default waves-effect" data-dismiss="modal">CERRAR</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUB-MODAL: Nueva Unidad -->
+    <div class="modal fade" id="modalNuevaUnidad" tabindex="-1" role="dialog" style="z-index:1060;">
+        <div class="modal-dialog modal-sm" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-blue">
+                    <h4 class="modal-title" style="color:white;">Registrar Nueva Unidad</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Nombre de la Unidad</label>
+                        <div class="form-line">
+                            <input type="text" id="nuevo_nombre_unidad" class="form-control" placeholder="Ej: Sistemas">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success waves-effect" onclick="guardarUnidadAjax()">GUARDAR</button>
+                    <button type="button" class="btn btn-default waves-effect" data-dismiss="modal">CERRAR</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div><!-- fin modales_persona -->
 
 <section th:fragment="menu">
-    <!-- Left Sidebar -->
+
     <aside id="leftsidebar" class="sidebar">
-        <!-- User Info -->
+
         <div th:if="${session.persona != null}" class="user-info">
             <div class="image">
-                <img th:if="${session.persona != null}" src="../../../../images/user.png" width="40" height="40" alt="User" />
+                <img th:if="${session.persona != null}" src="../../../../images/user.png" width="40" height="40"
+                    alt="User" />
             </div>
             <div class="info-container">
-                <div th:if="${session.persona != null}" class="name" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" th:text="${session.persona.nombre + ' ' + session.persona.ap_paterno  + ' ' + session.persona.ap_materno}"></div>
+                <div th:if="${session.persona != null}" class="name" data-toggle="dropdown" aria-haspopup="true"
+                    aria-expanded="false"
+                    th:text="${session.persona.nombre + ' ' + session.persona.ap_paterno  + ' ' + session.persona.ap_materno}">
+                </div>
                 <div th:if="${session.persona != null}" class="email" th:text="${session.persona.unidad.unidad}"></div>
                 <div th:if="${session.persona != null}" class="btn-group user-helper-dropdown">
-                    <i class="material-icons" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">keyboard_arrow_down</i>
+                    <i class="material-icons" data-toggle="dropdown" aria-haspopup="true"
+                        aria-expanded="true">keyboard_arrow_down</i>
                     <ul class="dropdown-menu pull-right">
-                        <li><a th:href="${'../../../../hardware-servicio/editar-perfil-usuario'}"><i class="material-icons">person</i>Perfil</a></li>
-                            <li role="separator" class="divider"></li>
-                        <li><a th:href="${'../../../../hardware-servicio/cerrar_sesion'}"><i class="material-icons">input</i>Cerrar Sesion</a></li>
+                        <li><a th:href="${'../../../../hardware-servicio/editar-perfil-usuario'}"><i
+                                    class="material-icons">person</i>Perfil</a></li>
+                        <li role="separator" class="divider"></li>
+                        <li><a th:href="${'../../../../hardware-servicio/cerrar_sesion'}"><i
+                                    class="material-icons">input</i>Cerrar Sesion</a></li>
                     </ul>
                 </div>
             </div>
         </div>
-        <!-- #User Info -->
-        <!-- Menu -->
+
         <div class="menu">
             <ul class="list">
                 <li class="header">MENU DE NAVEGACION</li>
@@ -161,34 +270,8 @@
                         <span>INICIO</span>
                     </a>
                 </li>
-                <!-- <li th:if="${session.persona != null}" >
-                    <a href="javascript:void(0);" class="menu-toggle">
-                        <i class="material-icons">home</i>
-                        <span>INICIO</span>
-                    </a>
-                    <ul class="ml-menu">
-                        <li>
-                            <a th:href="${'../../../../hardware-servicio/'}">
-                                <i class="material-icons" style="font-size: 15px">assignment</i>
-                                <span>LISTA SERVICIOS EN ESPERA</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a th:href="${'../../../../hardware-servicio/lista_personas'}">
-                                <i class="material-icons" style="font-size: 15px">assignment</i>
-                                <span>LISTA SERVICIOS EN PROCESO</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a th:href="${'../../../../hardware-servicio/add_Cargo_Unidad'}">
-                                <i class="material-icons" style="font-size: 15px">assignment</i>
-                                <span>LISTA SERVICIOS TERMINADOS</span>
-                            </a>
-                        </li>
-                        
-                    </ul>
-                </li> -->
-                <li th:if="${session.persona != null && (session.usuario.estado.toString() == 'S' || session.usuario.estado.toString() == 'A')}" >
+                <li
+                    th:if="${session.persona != null && (session.usuario.estado.toString() == 'S' || session.usuario.estado.toString() == 'A')}">
                     <a href="javascript:void(0);" class="menu-toggle">
                         <i class="material-icons">archive</i>
                         <span>INFORMES</span>
@@ -218,10 +301,10 @@
                                 <span>LISTA DE FALLAS PARA BAJA</span>
                             </a>
                         </li>
-                        
+
                     </ul>
-                </li>               
-                <li th:if="${session.persona != null}" >
+                </li>
+                <li th:if="${session.persona != null}">
                     <a href="javascript:void(0);" class="menu-toggle">
                         <i class="material-icons">perm_identity</i>
                         <span>PERSONA</span>
@@ -264,10 +347,10 @@
                             </a>
                         </li>
                     </ul>
-                </li>               
-                    
-                </li>               
-                <li th:if="${session.persona != null}" >
+                </li>
+
+                </li>
+                <li th:if="${session.persona != null}">
                     <a href="javascript:void(0);" class="menu-toggle">
                         <i class="material-icons">store</i>
                         <span>ALMACEN</span>
@@ -286,8 +369,9 @@
                             </a>
                         </li>
                     </ul>
-                </li>               
-                <li th:if="${session.persona != null && (session.usuario.estado.toString() == 'S' || session.usuario.estado.toString() == 'A')}" >
+                </li>
+                <li
+                    th:if="${session.persona != null && (session.usuario.estado.toString() == 'S' || session.usuario.estado.toString() == 'A')}">
                     <a href="javascript:void(0);" class="menu-toggle">
                         <i class="material-icons">devices</i>
                         <span>EQUIPO</span>
@@ -318,49 +402,40 @@
                             </a>
                         </li>
                     </ul>
-                </li>               
-                <li th:if="${session.persona != null && (session.usuario.estado.toString() == 'S' || session.usuario.estado.toString() == 'A' || session.usuario.estado.toString() == 'B')}" >
+                </li>
+                <li
+                    th:if="${session.persona != null && (session.usuario.estado.toString() == 'S' || session.usuario.estado.toString() == 'A' || session.usuario.estado.toString() == 'B')}">
                     <a href="javascript:void(0);" class="menu-toggle">
                         <i class="material-icons">content_copy</i>
                         <span>REPORTES</span>
                     </a>
                     <ul class="ml-menu">
-                        <li th:if="${session.usuario.estado.toString() == 'S' || session.usuario.estado.toString() == 'A'}">
+                        <li
+                            th:if="${session.usuario.estado.toString() == 'S' || session.usuario.estado.toString() == 'A'}">
                             <a th:href="${'../../../../hardware-servicio/reporte'}">
                                 <i class="material-icons" style="font-size: 15px">assignment</i>
                                 <span>REPORTE GENERAL DE SERVICIOS</span>
                             </a>
                         </li>
-                        <li th:if="${session.usuario.estado.toString() == 'S' || session.usuario.estado.toString() == 'A'}">
+                        <li
+                            th:if="${session.usuario.estado.toString() == 'S' || session.usuario.estado.toString() == 'A'}">
                             <a th:href="${'../../../../hardware-servicio/reporte_personalizado'}">
                                 <i class="material-icons" style="font-size: 15px">assignment</i>
                                 <span>REPORTE PERZONALIZADO DE SERVICIO</span>
                             </a>
                         </li>
-                        <li th:if="${session.usuario.estado.toString() == 'S' || session.usuario.estado.toString() == 'A' || session.usuario.estado.toString() == 'B'}">
+                        <li
+                            th:if="${session.usuario.estado.toString() == 'S' || session.usuario.estado.toString() == 'A' || session.usuario.estado.toString() == 'B'}">
                             <a th:href="${'../../../../hardware-servicio/reporte_estadistico'}">
                                 <i class="material-icons" style="font-size: 15px">assignment</i>
                                 <span>REPORTE ESTADISTICO USUARIO</span>
                             </a>
                         </li>
-                        <!-- <li>
-                            <a th:href="${'../../../../hardware-servicio/reporte_personalizado'}">
-                                <i class="material-icons" style="font-size: 15px">assignment</i>
-                                <span>REPORTE PERZONALIZADO DE BAJAS</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a th:href="${'../../../../hardware-servicio/reporte_personalizado'}">
-                                <i class="material-icons" style="font-size: 15px">assignment</i>
-                                <span>REPORTE PERZONALIZADO DE BAJAS</span>
-                            </a>
-                        </li> -->
                     </ul>
-                </li>               
+                </li>
             </ul>
         </div>
-        <!-- #Menu -->
-        <!-- Footer -->
+
         <div class="legal">
             <div class="copyright">
                 &copy;<span id="year"></span> <a th:href="${'../../../../hardware-servicio/inicio'}">SATH - UAP</a>.
@@ -369,13 +444,19 @@
                 <b>Version: </b> 1.1
             </div>
         </div>
-        <!-- #Footer -->
-         <script>
-            document.getElementById("year").textContent = new Date().getFullYear();
-         </script>
     </aside>
 </section>
 
+
+
+<script th:fragment="script_modal_persona">
+    $(document).ready(function() {
+        document.getElementById('abrirModal').addEventListener('click', function () {
+            $('#mdModal').modal('show');
+        });
+    });
+</script>
+
+
+
 </html>
-
-

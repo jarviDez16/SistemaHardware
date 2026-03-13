@@ -36,7 +36,7 @@
     </div>
     <!-- #END# Search Bar -->
     <!-- Top Bar -->
-    <nav th:replace="layaut/layaut :: nav">  </nav>
+    <nav th:replace="layaut/layaut :: nav"> </nav>
     <!-- #Top Bar -->
     <section th:replace="layaut/layaut :: menu"></section>
 
@@ -47,7 +47,7 @@
                     <h2 th:text="${pr.procedencia.procedencia}">
                     </h2>
                 </div>
-    
+
                 <!-- #END# Basic Examples -->
                 <!-- Exportable Table -->
                 <div class="row clearfix">
@@ -62,7 +62,8 @@
                                 <!-- <div th:replace="layaut/layaut :: alert"></div> -->
                                 <div class="table-responsive">
                                     <br>
-                                    <table class="table table-bordered table-striped table-hover dataTable js-exportable"
+                                    <table
+                                        class="table table-bordered table-striped table-hover dataTable js-exportable"
                                         id="miTabla">
                                         <thead>
                                             <tr>
@@ -77,11 +78,11 @@
                                                 <th width="5%">Operación</th>
                                             </tr>
                                         </thead>
-    
+
                                         <tbody>
                                             <tr th:each="ser, num : ${pr.procedencia.servicios}"
                                                 th:if="${ser.estado_servicio != null && ser.estado_servicio == 'P'}">
-    
+
                                                 <td>
                                                     <button
                                                         th:attr="onclick=${'tipoServicio(' + ser.id_servicio + ' , '+ tipoServicios.size() +')'}"
@@ -99,7 +100,8 @@
                                                 <td th:if="${ser.persona.unidad != null}"
                                                     th:text="${ser.persona.unidad.unidad}">
                                                 </td>
-                                                <td th:if="${ser.persona.unidad == null}" th:text="${'SIN UNIDAD'}"> </td>
+                                                <td th:if="${ser.persona.unidad == null}" th:text="${'SIN UNIDAD'}">
+                                                </td>
                                                 <td th:text="${ser.almacen.cod_equipo}"></td>
                                                 <td th:text="${ser.tipoEquipo.equipo}"></td>
                                                 <td>
@@ -112,14 +114,14 @@
                                                     </th:block>
                                                 </td>
                                                 <td th:text="${#dates.format(ser.fecha_recepcion, 'dd/MM/yyyy')}"></td>
-    
+
                                                 <td>
                                                     <a th:href="${'../../../../hardware-servicio/eliminar_servicio/'+ ser.id_servicio}"
                                                         class="btn bg-red btn-circle waves-effect waves-circle waves-float"
                                                         data-toggle="tooltip" data-placement="top" title="Eliminar">
                                                         <i class="material-icons">delete</i>
                                                     </a>
-    
+
                                                     <a th:href="${'../../../../hardware-servicio/editar-servicio/'+ ser.id_servicio}"
                                                         type="button"
                                                         class="btn bg-light-blue btn-circle waves-effect waves-circle waves-float"
@@ -137,7 +139,7 @@
                                                 </td>
                                             </tr>
                                         </tbody>
-    
+
                                         <tfoot>
                                             <tr>
                                                 <th>Est</th>
@@ -167,7 +169,8 @@
                                 <div th:replace="layaut/layaut :: alert"></div>
                                 <div class="table-responsive">
                                     <br>
-                                    <table class="table table-bordered table-striped table-hover dataTable js-exportable"
+                                    <table
+                                        class="table table-bordered table-striped table-hover dataTable js-exportable"
                                         id="miTabla2">
                                         <thead>
                                             <tr>
@@ -184,13 +187,13 @@
                                                 <th width="5%">Operación</th>
                                             </tr>
                                         </thead>
-    
+
                                         <tbody>
                                             <tr th:each="ser : ${pr.procedencia.servicios}"
-                                            th:if="${ser.estado_servicio != 'null' && (ser.estado_servicio == 'A' || ser.estado_servicio == 'B' || ser.estado_servicio == 'AS' || ser.estado_servicio == 'AP' )}">
-    
+                                                th:if="${ser.estado_servicio != 'null' && (ser.estado_servicio == 'A' || ser.estado_servicio == 'B' || ser.estado_servicio == 'AS' || ser.estado_servicio == 'AP' )}">
+
                                                 <td>
-    
+
                                                     <a type="button"
                                                         class="btn bg-yellow btn-circle waves-effect waves-circle waves-float"
                                                         data-toggle="tooltip" data-placement="top" title="En Proceso">
@@ -204,8 +207,10 @@
                                                 <td th:if="${ser.persona.unidad != null}"
                                                     th:text="${ser.persona.unidad.unidad}">
                                                 </td>
-                                                <td th:if="${ser.persona.unidad == null}" th:text="${'SIN UNIDAD'}"> </td>
-                                                <td th:utext="${ser.almacen.cod_equipo+'<br>'+ser.tipoEquipo.equipo}"></td>
+                                                <td th:if="${ser.persona.unidad == null}" th:text="${'SIN UNIDAD'}">
+                                                </td>
+                                                <td th:utext="${ser.almacen.cod_equipo+'<br>'+ser.tipoEquipo.equipo}">
+                                                </td>
                                                 <td th:if="${ser.tiposervicio != null}"
                                                     th:text="${ser.tiposervicio.nom_TipoServicio}"></td>
                                                 <td th:if="${ser.tiposervicio == null}"
@@ -232,13 +237,14 @@
                                                     </th:block>
                                                 </td>
                                                 <td>
-    
+
                                                     <a th:href="${'../../../../hardware-servicio/ficha-tecnica/' + ser.id_servicio}"
                                                         target="_blank"
                                                         th:if="${ser.estado_servicio == 'A' || ser.estado_servicio == 'T' || ser.estado_servicio == 'B' || ser.estado_servicio == 'AS' || ser.estado_servicio == 'AP'}"
                                                         type="button"
                                                         class="btn bg-red btn-circle waves-effect waves-circle waves-float"
-                                                        data-toggle="tooltip" data-placement="top" title="Imprimir Ficha">
+                                                        data-toggle="tooltip" data-placement="top"
+                                                        title="Imprimir Ficha">
                                                         <i class="material-icons">print</i>
                                                     </a>
                                                     <button
@@ -254,7 +260,8 @@
                                                         th:href="${'https://api.whatsapp.com/send?phone=+591'+ser.persona.celular+'&text=Unidad%20de%20Sistemas%20de%20Informaci%C3%B3n%20y%20Comunicaci%C3%B3n%20SISEMAH'}"
                                                         target="_blank" type="button"
                                                         class="btn btn-success btn-circle waves-effect waves-circle waves-float"
-                                                        data-toggle="tooltip" data-placement="top" title="Enviar Whatsapp">
+                                                        data-toggle="tooltip" data-placement="top"
+                                                        title="Enviar Whatsapp">
                                                         <i class="material-icons">call</i>
                                                     </a>
                                                     <a th:if="${ser.estado_servicio == 'A' && ser.detalleSolucions.size() <= 0 && session.usuario.estado.toString() != 'B'}"
@@ -290,13 +297,13 @@
                                                         data-toggle="tooltip" data-placement="top" title="Historial">
                                                         <i class="material-icons">restore</i>
                                                     </a>
-    
+
                                                     <a th:href="${'../../../../hardware-servicio/eliminar_servicio/'+ ser.id_servicio}"
                                                         class="btn bg-red btn-circle waves-effect waves-circle waves-float"
                                                         data-toggle="tooltip" data-placement="top" title="Eliminar">
                                                         <i class="material-icons">delete</i>
                                                     </a>
-    
+
                                                     <a th:if="${session.usuario.estado.toString() != 'B'}"
                                                         th:href="${'../../../../hardware-servicio/editar-servicio/'+ ser.id_servicio}"
                                                         type="button"
@@ -304,7 +311,7 @@
                                                         data-toggle="tooltip" data-placement="top" title="Editar">
                                                         <i class="material-icons">create</i>
                                                     </a>
-    
+
                                                     <a th:if="${ser.estado_servicio == 'A' || ser.estado_servicio == 'B' || ser.estado_servicio == 'AS' || ser.estado_servicio == 'AP'}"
                                                         th:href="${'../../../../hardware-servicio/terminar_servicio/'+ser.id_servicio}"
                                                         type="button"
@@ -313,11 +320,11 @@
                                                         title="Terminar Servicio">
                                                         <i class="material-icons">done</i>
                                                     </a>
-    
+
                                                 </td>
                                             </tr>
                                         </tbody>
-    
+
                                         <tfoot>
                                             <tr>
                                                 <th>Est</th>
@@ -349,7 +356,8 @@
                                 <div th:replace="layaut/layaut :: alert4"></div>
                                 <div class="table-responsive">
                                     <br>
-                                    <table class="table table-bordered table-striped table-hover dataTable js-exportable"
+                                    <table
+                                        class="table table-bordered table-striped table-hover dataTable js-exportable"
                                         id="miTabla3">
                                         <thead>
                                             <tr>
@@ -366,11 +374,11 @@
                                                 <th width="5%">Operación</th>
                                             </tr>
                                         </thead>
-    
+
                                         <tbody>
                                             <tr th:each="ser, num : ${pr.procedencia.servicios}"
                                                 th:if="${ser.estado_servicio != null && ser.estado_servicio == 'T' || ser.estado_servicio == 'TT'}">
-    
+
                                                 <td>
                                                     <a type="button"
                                                         class="btn btn-success btn-circle waves-effect waves-circle waves-float"
@@ -386,8 +394,10 @@
                                                 <td th:if="${ser.persona.unidad != null}"
                                                     th:text="${ser.persona.unidad.unidad}">
                                                 </td>
-                                                <td th:if="${ser.persona.unidad == null}" th:text="${'SIN UNIDAD'}"> </td>
-                                                <td th:utext="${ser.almacen.cod_equipo+'<br>'+ser.tipoEquipo.equipo}"></td>
+                                                <td th:if="${ser.persona.unidad == null}" th:text="${'SIN UNIDAD'}">
+                                                </td>
+                                                <td th:utext="${ser.almacen.cod_equipo+'<br>'+ser.tipoEquipo.equipo}">
+                                                </td>
                                                 <td th:if="${ser.tiposervicio != null}"
                                                     th:text="${ser.tiposervicio.nom_TipoServicio}"></td>
                                                 <td th:if="${ser.tiposervicio == null}"
@@ -413,13 +423,14 @@
                                                     </th:block>
                                                 </td>
                                                 <td>
-    
+
                                                     <a th:href="${'../../../../hardware-servicio/ficha-tecnica/' + ser.id_servicio}"
                                                         target="_blank"
                                                         th:if="${ser.estado_servicio == 'A' || ser.estado_servicio == 'T' || ser.estado_servicio == 'B' || ser.estado_servicio == 'AS' || ser.estado_servicio == 'AP' || ser.estado_servicio == 'TT'}"
                                                         type="button"
                                                         class="btn bg-red btn-circle waves-effect waves-circle waves-float"
-                                                        data-toggle="tooltip" data-placement="top" title="Imprimir Ficha">
+                                                        data-toggle="tooltip" data-placement="top"
+                                                        title="Imprimir Ficha">
                                                         <i class="material-icons">print</i>
                                                     </a>
                                                     <button
@@ -435,22 +446,24 @@
                                                         th:href="${'https://api.whatsapp.com/send?phone=+591'+ser.persona.celular+'&text=Unidad%20de%20Sistemas%20de%20Informaci%C3%B3n%20y%20Comunicaci%C3%B3n%20SISEMAH'}"
                                                         target="_blank" type="button"
                                                         class="btn btn-success btn-circle waves-effect waves-circle waves-float"
-                                                        data-toggle="tooltip" data-placement="top" title="Enviar Whatsapp">
+                                                        data-toggle="tooltip" data-placement="top"
+                                                        title="Enviar Whatsapp">
                                                         <i class="material-icons">call</i>
                                                     </a>
                                                     <a th:if="${(ser.estado_servicio == 'B' || ser.estado_servicio == 'T' || ser.estado_servicio == 'TT') && session.usuario.estado.toString() != 'B'}"
                                                         th:href="${'../../../../hardware-servicio/editar-informe_tecnico/' + ser.id_servicio}"
                                                         type="button"
                                                         class="btn bg-orange btn-circle waves-effect waves-circle waves-float"
-                                                        data-toggle="tooltip" data-placement="top" title="Editar Informe">
+                                                        data-toggle="tooltip" data-placement="top"
+                                                        title="Editar Informe">
                                                         <i class="material-icons">description</i>
                                                     </a>
-                                                    <a th:if="${session.usuario.id_usuario == 3 && ser.estado_servicio != 'TT' }" 
-                                                    th:attr="onclick=${'MandarURL('+ser.id_servicio+')'}"
-                                                    type="button"
-                                                    class="btn bg-teal btn-circle waves-effect waves-circle waves-float"
-                                                    data-toggle="tooltip" data-placement="top" title="Autorizar">
-                                                    <i class="material-icons">done</i>
+                                                    <a th:if="${session.usuario.id_usuario == 3 && ser.estado_servicio != 'TT' }"
+                                                        th:attr="onclick=${'MandarURL('+ser.id_servicio+')'}"
+                                                        type="button"
+                                                        class="btn bg-teal btn-circle waves-effect waves-circle waves-float"
+                                                        data-toggle="tooltip" data-placement="top" title="Autorizar">
+                                                        <i class="material-icons">done</i>
                                                     </a>
                                                 </td>
                                                 <td>
@@ -461,21 +474,21 @@
                                                         data-toggle="tooltip" data-placement="top" title="Historial">
                                                         <i class="material-icons">restore</i>
                                                     </a>
-    
+
                                                     <a th:href="${'../../../../hardware-servicio/eliminar_servicio/'+ ser.id_servicio}"
                                                         class="btn bg-red btn-circle waves-effect waves-circle waves-float"
                                                         data-toggle="tooltip" data-placement="top" title="Eliminar">
                                                         <i class="material-icons">delete</i>
                                                     </a>
-    
-                                                    <a  th:if="${session.usuario.estado.toString() != 'B'}"
+
+                                                    <a th:if="${session.usuario.estado.toString() != 'B'}"
                                                         th:href="${'../../../../hardware-servicio/editar-servicio/'+ ser.id_servicio}"
                                                         type="button"
                                                         class="btn bg-light-blue btn-circle waves-effect waves-circle waves-float"
                                                         data-toggle="tooltip" data-placement="top" title="Editar">
                                                         <i class="material-icons">create</i>
                                                     </a>
-    
+
                                                     <a th:if="${ser.estado_servicio == 'A' || ser.estado_servicio == 'B' || ser.estado_servicio == 'AS' || ser.estado_servicio == 'AP'}"
                                                         th:href="${'../../../../hardware-servicio/terminar_servicio/'+ser.id_servicio}"
                                                         type="button"
@@ -484,11 +497,11 @@
                                                         title="Terminar Servicio">
                                                         <i class="material-icons">done</i>
                                                     </a>
-    
+
                                                 </td>
                                             </tr>
                                         </tbody>
-    
+
                                         <tfoot>
                                             <tr>
                                                 <th>Est</th>
@@ -527,7 +540,7 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                <tr th:each="i : ${#numbers.sequence(0, usuarios.size()-1)}" >
+                                                <tr th:each="i : ${#numbers.sequence(0, usuarios.size()-1)}">
                                                     <td
                                                         th:text="${usuarios.get(i).persona.nombre +' '+ usuarios.get(i).persona.ap_paterno +' '+ usuarios.get(i).persona.ap_materno}">
                                                     </td>
@@ -564,7 +577,8 @@
                         <div class="modal-dialog" role="document">
                             <div class="modal-content">
                                 <div class="modal-header">
-                                    <h5 class="modal-title" id="exampleModalLabel">SELECCIONE EL TIPO DE SERVICIO A REALIZAR
+                                    <h5 class="modal-title" id="exampleModalLabel">SELECCIONE EL TIPO DE SERVICIO A
+                                        REALIZAR
                                     </h5>
                                 </div>
                                 <div class="modal-body">
@@ -572,8 +586,10 @@
                                         <table class="table table-condensed text-center">
                                             <thead class="text-center">
                                                 <tr>
-                                                    <th class="text-center" th:each="i : ${#numbers.sequence(0, tipoServicios.size()-1)}" th:text="${tipoServicios.get(i).nom_TipoServicio}">
-                                                        
+                                                    <th class="text-center"
+                                                        th:each="i : ${#numbers.sequence(0, tipoServicios.size()-1)}"
+                                                        th:text="${tipoServicios.get(i).nom_TipoServicio}">
+
                                                     </th>
                                                 </tr>
                                             </thead>
@@ -586,16 +602,18 @@
                                                                 th:id="${'id_ser' + i}">
                                                             <input type="hidden" name="aux" id="aux"
                                                                 th:value="${tipoServicios.size()}">
-                                                            <input type="hidden" name="id_TipoServicio" id="id_TipoServicio"
+                                                            <input type="hidden" name="id_TipoServicio"
+                                                                id="id_TipoServicio"
                                                                 th:value="${tipoServicios.get(i).id_TipoServicio}">
-    
-                                                            <button type="submit" class="btn bg-deep-purple waves-effect">
+
+                                                            <button type="submit"
+                                                                class="btn bg-deep-purple waves-effect">
                                                                 <i class="material-icons">settings</i>
                                                                 <span>SELECCIONAR</span>
                                                             </button>
                                                         </form>
                                                     </td>
-    
+
                                                 </tr>
                                             </tbody>
                                         </table>
@@ -609,35 +627,19 @@
                     </div>
                 </div>
             </th:block>
-            
-            <div th:replace="layaut/layaut :: modal_color"></div>
+
+            <div th:replace="layaut/layaut :: modales_persona"></div>
         </div>
         <!-- #END# Exportable Table -->
     </section>
-       
-    
-    <script>
-        function MandarURL(a) {
-                swal({
-                    title: 'Desea Autorizar el Servicio?',
-                    type: 'info',
-                    showCancelButton: true,
-                    showConfirmButton: false,
-                    cancelButtonText: "NO",
-                    html:
-                        "<a type='button' class='swal2-styled ' style='display: inline-block; background-color: rgb(48, 133, 214); border-left-color: rgb(48, 133, 214); border-right-color: rgb(48, 133, 214); padding: 13px 35px 13px 35px;' data-original-title='' title='' href='../../../../hardware-servicio/validar_servicio/" + a + "'  >" +
-                        "SI" +
-                        "</a>",
-                }).then().done();
-            }
-    </script>
+
     <script th:replace="layaut/layaut :: script_modal_persona"></script>
     <!-- Jquery Core Js -->
     <script src="../../../../plugins/jquery/jquery.min.js"></script>
 
     <!-- Bootstrap Core Js -->
     <script src="../../../../plugins/bootstrap/js/bootstrap.js"></script>
-        
+
     <!-- Select Plugin Js -->
     <script src="../../../../plugins/bootstrap-select/js/bootstrap-select.js"></script>
 
@@ -672,7 +674,8 @@
     <script src="../../../../plugins/node-waves/waves.js"></script>
 
     <!-- Bootstrap Material Datetime Picker Plugin Js -->
-    <script src="../../../../plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js"></script>
+    <script
+        src="../../../../plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js"></script>
 
     <!-- Bootstrap Datepicker Plugin Js -->
     <script src="../../../../plugins/bootstrap-datepicker/js/bootstrap-datepicker.js"></script>
@@ -693,6 +696,10 @@
     <script src="../../../../plugins/jquery-datatable/extensions/export/vfs_fonts.js"></script>
     <script src="../../../../plugins/jquery-datatable/extensions/export/buttons.html5.min.js"></script>
     <script src="../../../../plugins/jquery-datatable/extensions/export/buttons.print.min.js"></script>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
 
     <!-- Morris Plugin Js -->
     <script src="../../../../plugins/raphael/raphael.min.js"></script>
@@ -722,77 +729,166 @@
     <!-- Multi Select Plugin Js -->
     <script src="../../../../plugins/multi-select/js/jquery.multi-select.js"></script>
 
+    <!-- Al final de panel.html, DESPUÉS de todos los <script src="..."> externos -->
     <script>
-        function directo(id_servicio,aux) {
-            var id_s = id_servicio;
-           
-            $("#Modal").modal("show");  
-                 
-            for(var i=0 ; i<aux ; i++){
-                $("#id_servicio"+i).val(id_s);
+
+        // ── Año en el footer ────────────────────────────────────────────────────────
+        if (document.getElementById("year")) {
+            document.getElementById("year").textContent = new Date().getFullYear();
+        }
+
+        // ── Apertura del modal principal ─────────────────────────────────────────────
+        document.getElementById('abrirModal').addEventListener('click', function () {
+            $('#mdModal').modal('show');
+        });
+
+        // ── Inicializar Select2 cuando el modal principal SE MUESTRA ─────────────────
+        // (dentro de un modal, Select2 DEBE inicializarse en shown.bs.modal,
+        //  no en document.ready, porque el DOM del modal aún no está visible)
+        $('#mdModal').on('shown.bs.modal', function () {
+
+            // Destruir bootstrap-select si la plantilla lo aplicó
+            if ($.fn.selectpicker) {
+                try { $('#select_cargo').selectpicker('destroy'); } catch (e) { }
+                try { $('#select_unidad').selectpicker('destroy'); } catch (e) { }
             }
-        }
-    </script>
-    <script>
-        function tipoServicio(id_servicio,aux) {
-            var id_s = id_servicio;
-           
-            $("#Modal").modal("show");  
-                 
-            for(var i=0 ; i<aux ; i++){
-                $("#id_ser"+i).val(id_s);
+
+            // Inicializar Select2 solo si no está ya inicializado
+            if (!$('#select_cargo').hasClass('select2-hidden-accessible')) {
+                $('#select_cargo').select2({
+                    placeholder: "Escriba para buscar Cargo...",
+                    allowClear: true,
+                    width: '100%',
+                    dropdownParent: $('#mdModal')  // anclar el dropdown al modal
+                });
             }
-        }
-    </script>
-    <script>
-        // Obtén el elemento <tbody>
-        var tbody = document.getElementById("miTabla2").getElementsByTagName('tbody')[0];
-    
-        // Convierte las filas en una matriz (Array)
-        var rows = Array.prototype.slice.call(tbody.rows);
-    
-        // Invierte el orden de las filas
-        rows.reverse();
-    
-        // Elimina todas las filas existentes del <tbody>
-        while (tbody.firstChild) {
-            tbody.removeChild(tbody.firstChild);
-        }
-    
-        // Agrega las filas en el orden invertido al <tbody>
-        rows.forEach(function(row) {
-            tbody.appendChild(row);
+
+            if (!$('#select_unidad').hasClass('select2-hidden-accessible')) {
+                $('#select_unidad').select2({
+                    placeholder: "Escriba para buscar Unidad...",
+                    allowClear: true,
+                    width: '100%',
+                    dropdownParent: $('#mdModal')
+                });
+            }
         });
-    </script>
-    <script>
-        // Obtén el elemento <tbody>
-        var tbody = document.getElementById("miTabla3").getElementsByTagName('tbody')[0];
-    
-        // Convierte las filas en una matriz (Array)
-        var rows = Array.prototype.slice.call(tbody.rows);
-    
-        // Función para extraer el número de servicio de la celda correspondiente
-        function getNumeroServicio(row) {
-            var cell = row.cells[1]; // Columna 2 (índice 1) corresponde a "Codigo Servicio"
-            var codigo = cell.textContent || cell.innerText;
-            // Extraer el número después de "N°"
-            return parseInt(codigo.replace("N°", "").trim());
-        }
-    
-        // Ordenar las filas en función del número de servicio en orden descendente
-        rows.sort(function(a, b) {
-            return getNumeroServicio(b) - getNumeroServicio(a);
+
+        // ── Manejo de z-index para modales anidados ──────────────────────────────────
+        // Cuando se abre un sub-modal (cargo/unidad), elevar su z-index
+        // y crear un backdrop por encima del modal principal
+        $(document).on('show.bs.modal', '.modal', function () {
+            var zIndex = 1040 + (10 * $('.modal:visible').length);
+            $(this).css('z-index', zIndex);
+            setTimeout(function () {
+                $('.modal-backdrop').not('.modal-stack')
+                    .css('z-index', zIndex - 1)
+                    .addClass('modal-stack');
+            }, 0);
         });
-    
-        // Elimina todas las filas existentes del <tbody>
-        while (tbody.firstChild) {
-            tbody.removeChild(tbody.firstChild);
-        }
-    
-        // Agrega las filas en el orden ordenado al <tbody>
-        rows.forEach(function(row) {
-            tbody.appendChild(row);
+
+        // Cuando se cierra un sub-modal, re-enfocar el modal principal
+        $(document).on('hidden.bs.modal', '#modalNuevoCargo, #modalNuevaUnidad', function () {
+            if ($('#mdModal').hasClass('in') || $('#mdModal').is(':visible')) {
+                $('body').addClass('modal-open');
+            }
         });
+
+        // ── AJAX: guardar Cargo nuevo ────────────────────────────────────────────────
+        function guardarCargoAjax() {
+            var cod = $("#nuevo_codigo_cargo").val().trim();
+            var nom = $("#nuevo_nombre_cargo").val().trim();
+
+            if (!nom) { alert("El nombre del cargo es obligatorio."); return; }
+
+            $.post("/api/add_cargo", { codigo: cod, cargo: nom }, function (data) {
+                // Agregar la nueva opción al Select2 y seleccionarla
+                var nuevaOpcion = new Option(data.cargo, data.id_cargo, true, true);
+                $('#select_cargo').append(nuevaOpcion).trigger('change');
+
+                // Cerrar sub-modal y limpiar campos
+                $("#modalNuevoCargo").modal('hide');
+                $("#nuevo_codigo_cargo").val('');
+                $("#nuevo_nombre_cargo").val('');
+            }).fail(function () {
+                alert("Error al guardar el Cargo. Verifique la consola.");
+            });
+        }
+
+        // ── AJAX: guardar Unidad nueva ───────────────────────────────────────────────
+        function guardarUnidadAjax() {
+            var nom = $("#nuevo_nombre_unidad").val().trim();
+
+            if (!nom) { alert("El nombre de la unidad es obligatorio."); return; }
+
+            $.post("/api/add_unidad", { unidad: nom }, function (data) {
+                var nuevaOpcion = new Option(data.unidad, data.id_unidad, true, true);
+                $('#select_unidad').append(nuevaOpcion).trigger('change');
+
+                $("#modalNuevaUnidad").modal('hide');
+                $("#nuevo_nombre_unidad").val('');
+            }).fail(function () {
+                alert("Error al guardar la Unidad. Verifique la consola.");
+            });
+        }
+
+        // ── Modal: Añadir Colaborador (exampleModal) ─────────────────────────────────
+        // data-toggle="modal" data-target="#exampleModal" ya abre el modal automáticamente.
+        // Esta función solo necesita poblar los inputs ocultos.
+        function directo(id_servicio, aux) {
+            for (var i = 0; i < aux; i++) {
+                $("#id_servicio" + i).val(id_servicio);
+            }
+            // NO llamar a $("#Modal").modal("show") — el data-target ya lo hace
+        }
+
+        // ── Modal: Seleccionar Tipo de Servicio (exampleModal2) ──────────────────────
+        function tipoServicio(id_servicio, aux) {
+            for (var i = 0; i < aux; i++) {
+                $("#id_ser" + i).val(id_servicio);
+            }
+            // NO llamar a $("#Modal").modal("show") — el data-target ya lo hace
+        }
+
+        // ── Invertir orden de filas en tabla "En Proceso" ───────────────────────────
+        (function () {
+            var tbody = document.getElementById("miTabla2").getElementsByTagName('tbody')[0];
+            var rows = Array.prototype.slice.call(tbody.rows);
+            rows.reverse();
+            while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
+            rows.forEach(function (row) { tbody.appendChild(row); });
+        })();
+
+        // ── Ordenar tabla "Terminados" por N° de servicio descendente ───────────────
+        (function () {
+            var tbody = document.getElementById("miTabla3").getElementsByTagName('tbody')[0];
+            var rows = Array.prototype.slice.call(tbody.rows);
+
+            function getNum(row) {
+                var text = (row.cells[1].textContent || row.cells[1].innerText).trim();
+                return parseInt(text.replace("N°", "")) || 0;
+            }
+
+            rows.sort(function (a, b) { return getNum(b) - getNum(a); });
+            while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
+            rows.forEach(function (row) { tbody.appendChild(row); });
+        })();
+
+        // ── SweetAlert: Autorizar servicio ──────────────────────────────────────────
+        function MandarURL(a) {
+            swal({
+                title: '¿Desea Autorizar el Servicio?',
+                type: 'info',
+                showCancelButton: true,
+                showConfirmButton: false,
+                cancelButtonText: "NO",
+                html: "<a type='button' class='swal2-styled' " +
+                    "style='display:inline-block;background-color:rgb(48,133,214);" +
+                    "padding:13px 35px;' " +
+                    "href='../../../../hardware-servicio/validar_servicio/" + a + "'>SI</a>"
+            }).then().done();
+        }
+
     </script>
 </body>
+
 </html>

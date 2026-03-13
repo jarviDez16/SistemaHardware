@@ -155,7 +155,7 @@
                     </div>
                 </div>
             <!-- #END# Exportable Table -->
-            <div th:replace="layaut/layaut :: modal_color"></div>
+            <div th:replace="layaut/layaut :: modales_persona"></div>
 
         </section>
 
@@ -249,6 +249,122 @@
 
     <!-- Multi Select Plugin Js -->
     <script src="../../../../plugins/multi-select/js/jquery.multi-select.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <script>
+        // ── Apertura del modal principal ─────────────────────────────────────────────
+        document.getElementById('abrirModal').addEventListener('click', function () {
+            $('#mdModal').modal('show');
+        });
+
+        // ── Inicializar Select2 cuando el modal principal SE MUESTRA ─────────────────
+        // (dentro de un modal, Select2 DEBE inicializarse en shown.bs.modal,
+        //  no en document.ready, porque el DOM del modal aún no está visible)
+        $('#mdModal').on('shown.bs.modal', function () {
+
+            // Destruir bootstrap-select si la plantilla lo aplicó
+            if ($.fn.selectpicker) {
+                try { $('#select_cargo').selectpicker('destroy'); } catch (e) { }
+                try { $('#select_unidad').selectpicker('destroy'); } catch (e) { }
+            }
+
+            // Inicializar Select2 solo si no está ya inicializado
+            if (!$('#select_cargo').hasClass('select2-hidden-accessible')) {
+                $('#select_cargo').select2({
+                    placeholder: "Escriba para buscar Cargo...",
+                    allowClear: true,
+                    width: '100%',
+                    dropdownParent: $('#mdModal')  // anclar el dropdown al modal
+                });
+            }
+
+            if (!$('#select_unidad').hasClass('select2-hidden-accessible')) {
+                $('#select_unidad').select2({
+                    placeholder: "Escriba para buscar Unidad...",
+                    allowClear: true,
+                    width: '100%',
+                    dropdownParent: $('#mdModal')
+                });
+            }
+        });
+
+        // ── Manejo de z-index para modales anidados ──────────────────────────────────
+        // Cuando se abre un sub-modal (cargo/unidad), elevar su z-index
+        // y crear un backdrop por encima del modal principal
+        $(document).on('show.bs.modal', '.modal', function () {
+            var zIndex = 1040 + (10 * $('.modal:visible').length);
+            $(this).css('z-index', zIndex);
+            setTimeout(function () {
+                $('.modal-backdrop').not('.modal-stack')
+                    .css('z-index', zIndex - 1)
+                    .addClass('modal-stack');
+            }, 0);
+        });
+
+        // Cuando se cierra un sub-modal, re-enfocar el modal principal
+        $(document).on('hidden.bs.modal', '#modalNuevoCargo, #modalNuevaUnidad', function () {
+            if ($('#mdModal').hasClass('in') || $('#mdModal').is(':visible')) {
+                $('body').addClass('modal-open');
+            }
+        });
+
+        // ── AJAX: guardar Cargo nuevo ────────────────────────────────────────────────
+        function guardarCargoAjax() {
+            var cod = $("#nuevo_codigo_cargo").val().trim();
+            var nom = $("#nuevo_nombre_cargo").val().trim();
+
+            if (!nom) { alert("El nombre del cargo es obligatorio."); return; }
+
+            $.post("/api/add_cargo", { codigo: cod, cargo: nom }, function (data) {
+                // Agregar la nueva opción al Select2 y seleccionarla
+                var nuevaOpcion = new Option(data.cargo, data.id_cargo, true, true);
+                $('#select_cargo').append(nuevaOpcion).trigger('change');
+
+                // Cerrar sub-modal y limpiar campos
+                $("#modalNuevoCargo").modal('hide');
+                $("#nuevo_codigo_cargo").val('');
+                $("#nuevo_nombre_cargo").val('');
+            }).fail(function () {
+                alert("Error al guardar el Cargo. Verifique la consola.");
+            });
+        }
+
+        // ── AJAX: guardar Unidad nueva ───────────────────────────────────────────────
+        function guardarUnidadAjax() {
+            var nom = $("#nuevo_nombre_unidad").val().trim();
+
+            if (!nom) { alert("El nombre de la unidad es obligatorio."); return; }
+
+            $.post("/api/add_unidad", { unidad: nom }, function (data) {
+                var nuevaOpcion = new Option(data.unidad, data.id_unidad, true, true);
+                $('#select_unidad').append(nuevaOpcion).trigger('change');
+
+                $("#modalNuevaUnidad").modal('hide');
+                $("#nuevo_nombre_unidad").val('');
+            }).fail(function () {
+                alert("Error al guardar la Unidad. Verifique la consola.");
+            });
+        }
+
+        // ── Modal: Añadir Colaborador (exampleModal) ─────────────────────────────────
+        // data-toggle="modal" data-target="#exampleModal" ya abre el modal automáticamente.
+        // Esta función solo necesita poblar los inputs ocultos.
+        function directo(id_servicio, aux) {
+            for (var i = 0; i < aux; i++) {
+                $("#id_servicio" + i).val(id_servicio);
+            }
+            // NO llamar a $("#Modal").modal("show") — el data-target ya lo hace
+        }
+
+        // ── Modal: Seleccionar Tipo de Servicio (exampleModal2) ──────────────────────
+        function tipoServicio(id_servicio, aux) {
+            for (var i = 0; i < aux; i++) {
+                $("#id_ser" + i).val(id_servicio);
+            }
+            // NO llamar a $("#Modal").modal("show") — el data-target ya lo hace
+        }
+    </script>
 
 </body>
 </html>

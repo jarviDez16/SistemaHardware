@@ -36,5 +36,10 @@ public class CargoServiceImpl implements ICargoService{
   
         cargoDao.deleteById(id);
     }
+
+    @Override
+    public Cargo findByCargo(String cargo) {
+        return cargoDao.findByCargo(cargo);
+    }
     
 }

@@ -104,10 +104,8 @@ public class servicioController {
                 model.addAttribute("succes2", succes2);
             }
         
-            // for (Previo previo : usuario.getPrevios()) {
-            //     model.addAttribute("servicios" + previo.getId_previo() , servicioService.getAllServicioUsuario(previo.getId_previo()));
-            //     System.out.println(servicioService.getAllServicioUsuario(previo.getId_previo()));
-            // }
+            model.addAttribute("cargos", cargoService.findAll());
+            model.addAttribute("unidades", unidadService.findAll());
             model.addAttribute("previos", usuario.getPrevios());
             model.addAttribute("usuarios", usuarioService.obtenerUsuariosConEstado_A());
             model.addAttribute("tipoServicios", tipoServicioService.findAll());
@@ -747,8 +745,8 @@ public class servicioController {
                         SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
                         String formattedDate = formatter.format(servicio.getFecha_recepcion());
     
-                        String contenidoQR = "Autorizado por: ING.LUIS ENRIQUE VILLCA MAMANI\n" +
-                                "Cargo: JEFE a.i UNIDAD DE SISTEMAS DE INFORMACIÓN Y COMUNICACIÓN\n" +
+                        String contenidoQR = "Autorizado por: Lic. Eduardo Zubieta Copeticon\n" +
+                                "Cargo: JEFE a.i DIRECCION DE TECNOLIGIA, INFORMACION Y COMUNICACION\n" +
                                 "Fecha: " + formattedDate;
     
                         Metodos metodos = new Metodos();

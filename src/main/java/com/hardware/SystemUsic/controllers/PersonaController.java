@@ -25,7 +25,9 @@ import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.hardware.SystemUsic.models.entity.Cargo;
 import com.hardware.SystemUsic.models.entity.Persona;
+import com.hardware.SystemUsic.models.entity.Unidad;
 import com.hardware.SystemUsic.models.service.ICargoService;
 import com.hardware.SystemUsic.models.service.IGradoAcademicoService;
 import com.hardware.SystemUsic.models.service.IPersonaService;
@@ -47,66 +49,35 @@ public class PersonaController {
     @Autowired
     private IGradoAcademicoService gradoAcademicoService;
 
-    @RequestMapping("/add_Persona")
-    public String add_Persona_Service(Model model, @RequestParam(required = false) String validado,
-            RedirectAttributes flash, HttpServletRequest request) {
-
-        if (request.getSession().getAttribute("persona") != null) {
-
-            if (validado != null) {
-                model.addAttribute("validado", validado);
-            }
-        
-            model.addAttribute("persona", new Persona());
-            model.addAttribute("unidades", unidadService.findAll());
-            model.addAttribute("cargos", cargoService.findAll());
-
-            return "add_Persona";
-        } else {
-            return "redirect:/hardware/login";
-        }
-    }
-
-    @PostMapping("/add_persona")
-    public String add_Persona(Model model, @Validated Persona persona,
-            @RequestParam(required = false) Long id_unidad,
-            @RequestParam(required = false) Long id_cargo, RedirectAttributes flash,
-            HttpServletRequest request) {
-        
-        if (request.getSession().getAttribute("persona") != null) {
-
-            if (personaService.getCIpersona(persona.getCi()) == null) {
-                // Si no existe, continúa con el proceso de guardar
-                persona.setEstado("A");
-                persona.setCargo(cargoService.findOne(id_cargo));
-                persona.setUnidad(unidadService.findOne(id_unidad));
-                personaService.save(persona);
-                flash.addAttribute("validado", "Persona Agregada Con Éxito!");
-            } else {
-                flash.addAttribute("succes", "Ya existe una Persona con el mismo CI.");
-            }
-            return "redirect:/hardware-servicio/lista_personas";
-        } else {
-            return "redirect:/hardware/login";
-        }
-    }
-
     @PostMapping("/add_Persona")
     public String add_Persona_edit(Model model, @Validated Persona persona,
-            @RequestParam(required = false) Long id_unidad,
             @RequestParam(required = false) Long id_cargo,
-            @RequestParam Long id_gradoAcademico, RedirectAttributes flash,
+            @RequestParam(required = false) Long id_unidad,
+            RedirectAttributes flash,
             HttpServletRequest request) {
         
         if (request.getSession().getAttribute("persona") != null) {
 
             persona.setEstado("A");
-            persona.setCargo(cargoService.findOne(id_cargo));
-            persona.setUnidad(unidadService.findOne(id_unidad));
-            persona.setGradoAcademico(gradoAcademicoService.findOne(id_gradoAcademico));
-            personaService.save(persona);
 
-            flash.addAttribute("validado", "Persona Con CI:"+persona.getCi()+" Editada Con Éxito!");
+            // 1. Manejo del CARGO
+            if (id_cargo != null) {
+                Cargo cargoEncontrado = cargoService.findOne(id_cargo);
+                persona.setCargo(cargoEncontrado);
+            } else {
+                persona.setCargo(null);
+            }
+
+            // 2. Manejo de la UNIDAD
+            if (id_unidad != null) {
+                Unidad unidadEncontrada = unidadService.findOne(id_unidad); 
+                persona.setUnidad(unidadEncontrada);
+            } else {
+                persona.setUnidad(null);
+            }
+            persona.setGradoAcademico(null);
+            personaService.save(persona);
+            flash.addFlashAttribute("validado", "Persona con CI: " + persona.getCi() + " registrada con éxito!");
 
             return "redirect:/hardware-servicio/lista_personas";
         } else {
@@ -127,6 +98,8 @@ public class PersonaController {
             if (succes != null) {
                 model.addAttribute("succes", succes);
             }
+            model.addAttribute("cargos", cargoService.findAll());
+            model.addAttribute("unidades", unidadService.findAll());
             model.addAttribute("personas", personaService.findAll());
             return "lista_Persona";
         } else {
@@ -167,32 +140,6 @@ public class PersonaController {
         }
     }
 
-   
-    // @RequestMapping("/persona")
-    // public String Api_Persona2(Model model, @RequestParam("cod_persona")String cod_persona,RedirectAttributes flash,
-    // HttpServletRequest request)throws ParseException {
-
-    //     if (request.getSession().getAttribute("persona") != null) {
-    //         System.out.println(cod_persona);
-
-    //         // Consumir la URL y manejar los datos
-    //         // String apiUrl = "http://virtual.uap.edu.bo:7174/api/londraPost/v1/personaLondra/obtenerDatos2";
-    //         String apiUrl = "http://virtual.uap.edu.bo:7174/api/londraPost/v1/obtenerDatos";
-    //         HttpHeaders headers = new HttpHeaders();
-    //         headers.setContentType(MediaType.APPLICATION_JSON);
-    //         RestTemplate restTemplate = new RestTemplate();
-    //         // Crear un objeto JSON con el parámetro cod_persona
-    //         String requestBody = "{\"usuario\": \"" + cod_persona + "\",\"contrasena\": \"" + 420267 + "\"}";
-    //         HttpEntity<String> requestEntity = new HttpEntity<>(requestBody, headers);
-    //         // Hacer la solicitud POST
-    //         ResponseEntity<Map> resp = restTemplate.exchange(apiUrl, HttpMethod.POST, requestEntity, Map.class);	
-	// 		System.out.println(resp.getBody().get("status").toString());
-            
-    //         return "redirect:/hardware-servicio/add_Persona";
-    //     } else {
-    //         return "redirect:/hardware/login";
-    //     }
-    // }
 
     @PostMapping("/persona")
     public String logearseCa(Model model, HttpServletRequest request,
