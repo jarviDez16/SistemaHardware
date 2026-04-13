@@ -94,47 +94,53 @@ public class UsuarioController {
     
     @PostMapping("/usuario_form")
     public ResponseEntity<String> usuario_form(
+            // Volvemos a los nombres exactos que envía tu FormData
             @RequestParam(name = "usuario") String usuari,
-            @RequestParam(name = "contrasena")String contrasena,
+            @RequestParam(name = "contrasena") String contrasena,
             @RequestParam(name = "ci") String ci,
-            @RequestParam(name = "previos") Long previos[],
-            @RequestParam(name = "estado")Character estado) {
+            @RequestParam(name = "previos", required = false) Long[] previos, // required = false por seguridad
+            @RequestParam(name = "estado") Character estado) {
 
         try {
-
+            // 1. Validamos si ya existe
             if (usuarioService.validarExisteUsuarioPorCI(ci) != null) {
-                return ResponseEntity.ok("error");
+                return ResponseEntity.ok("error"); // Esto lo atrapará el JS
             }
 
-            Usuario usuario = new Usuario();
-
+            // 2. Buscamos a la persona
             Persona persona = personaService.getCIpersona(ci);
+            if (persona == null) {
+                return ResponseEntity.ok("2"); // Persona no registrada
+            }
+
+            // 3. Armamos el usuario
+            Usuario usuario = new Usuario();
             usuario.setUsuario(usuari);
             usuario.setContrasena(contrasena);
             usuario.setEstado(estado);
-            if (persona != null) {
-                usuario.setPersona(persona);
-                usuarioService.save(usuario);
-            } else {
-                return ResponseEntity.ok("2");
+            usuario.setPersona(persona);
+            
+            // ¡Se guarda UNA sola vez!
+            usuarioService.save(usuario); 
+
+            // 4. Guardamos las relaciones (Previos) si es que se enviaron
+            if (previos != null && previos.length > 0) {
+                for (int i = 0; i < previos.length; i++) {
+                    Previo previo = new Previo();
+                    previo.setEstado_previo("A");
+                    previo.setProcedencia(procedenciaService.findOne(previos[i]));
+                    previo.setUsuario(usuario);
+                    previo.setUnidad(unidadService.findOne(1L)); 
+                    previoService.save(previo);
+                }
             }
 
-            usuarioService.save(usuario);
-
-            for (int i = 0; i < previos.length; i++) {
-                Previo previo = new Previo();
-                previo.setEstado_previo("A");
-                previo.setProcedencia(procedenciaService.findOne(previos[i]));
-                previo.setUsuario(usuario);
-                previo.setUnidad(unidadService.findOne(1L));
-                previoService.save(previo);
-            }
-
-            return ResponseEntity.ok("1");
+            return ResponseEntity.ok("1"); // Éxito
+            
         } catch (Exception e) {
-            return ResponseEntity.ok("Error: " + e.getMessage());
+            e.printStackTrace(); 
+            return ResponseEntity.ok("Error interno: " + e.getMessage());
         }
-
     }
     
     @PostMapping("/editarUsuario/{id_usuario}")

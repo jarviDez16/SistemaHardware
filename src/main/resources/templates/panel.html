@@ -1,10 +1,7 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-
 <head th:replace="layaut/layaut :: head"></head>
-
 <body class="theme-red">
-    <!-- Page Loader -->
     <div class="page-loader-wrapper">
         <div class="loader">
             <div class="preloader">
@@ -20,12 +17,11 @@
             <p>Por Favor Espera...</p>
         </div>
     </div>
-    <!-- #END# Page Loader -->
-    <!-- Overlay For Sidebars -->
+
     <div class="overlay"></div>
-    <!-- #END# Overlay For Sidebars -->
-    <!-- Search Bar -->
+
     <div class="search-bar">
+
         <div class="search-icon">
             <i class="material-icons">search</i>
         </div>
@@ -34,22 +30,16 @@
             <i class="material-icons">close</i>
         </div>
     </div>
-    <!-- #END# Search Bar -->
-    <!-- Top Bar -->
+
     <nav th:replace="layaut/layaut :: nav"> </nav>
-    <!-- #Top Bar -->
     <section th:replace="layaut/layaut :: menu"></section>
 
     <section class="content">
         <div class="container-fluid">
             <th:block th:each="pr : ${previos}" th:if="${pr.estado_previo != null && pr.estado_previo == 'A'}">
                 <div class="block-header">
-                    <h2 th:text="${pr.procedencia.procedencia}">
-                    </h2>
+                    <h2 th:text="${pr.procedencia.procedencia}"></h2>
                 </div>
-
-                <!-- #END# Basic Examples -->
-                <!-- Exportable Table -->
                 <div class="row clearfix">
                     <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
                         <div class="card">
@@ -59,7 +49,6 @@
                                 </h2>
                             </div>
                             <div class="body">
-                                <!-- <div th:replace="layaut/layaut :: alert"></div> -->
                                 <div class="table-responsive">
                                     <br>
                                     <table
@@ -78,11 +67,9 @@
                                                 <th width="5%">Operación</th>
                                             </tr>
                                         </thead>
-
                                         <tbody>
                                             <tr th:each="ser, num : ${pr.procedencia.servicios}"
                                                 th:if="${ser.estado_servicio != null && ser.estado_servicio == 'P'}">
-
                                                 <td>
                                                     <button
                                                         th:attr="onclick=${'tipoServicio(' + ser.id_servicio + ' , '+ tipoServicios.size() +')'}"
@@ -114,7 +101,6 @@
                                                     </th:block>
                                                 </td>
                                                 <td th:text="${#dates.format(ser.fecha_recepcion, 'dd/MM/yyyy')}"></td>
-
                                                 <td>
                                                     <a th:href="${'../../../../hardware-servicio/eliminar_servicio/'+ ser.id_servicio}"
                                                         class="btn bg-red btn-circle waves-effect waves-circle waves-float"
@@ -139,7 +125,6 @@
                                                 </td>
                                             </tr>
                                         </tbody>
-
                                         <tfoot>
                                             <tr>
                                                 <th>Est</th>
@@ -187,7 +172,6 @@
                                                 <th width="5%">Operación</th>
                                             </tr>
                                         </thead>
-
                                         <tbody>
                                             <tr th:each="ser : ${pr.procedencia.servicios}"
                                                 th:if="${ser.estado_servicio != 'null' && (ser.estado_servicio == 'A' || ser.estado_servicio == 'B' || ser.estado_servicio == 'AS' || ser.estado_servicio == 'AP' )}">
@@ -320,7 +304,6 @@
                                                         title="Terminar Servicio">
                                                         <i class="material-icons">done</i>
                                                     </a>
-
                                                 </td>
                                             </tr>
                                         </tbody>
@@ -374,11 +357,9 @@
                                                 <th width="5%">Operación</th>
                                             </tr>
                                         </thead>
-
                                         <tbody>
                                             <tr th:each="ser, num : ${pr.procedencia.servicios}"
                                                 th:if="${ser.estado_servicio != null && ser.estado_servicio == 'T' || ser.estado_servicio == 'TT'}">
-
                                                 <td>
                                                     <a type="button"
                                                         class="btn btn-success btn-circle waves-effect waves-circle waves-float"
@@ -423,7 +404,6 @@
                                                     </th:block>
                                                 </td>
                                                 <td>
-
                                                     <a th:href="${'../../../../hardware-servicio/ficha-tecnica/' + ser.id_servicio}"
                                                         target="_blank"
                                                         th:if="${ser.estado_servicio == 'A' || ser.estado_servicio == 'T' || ser.estado_servicio == 'B' || ser.estado_servicio == 'AS' || ser.estado_servicio == 'AP' || ser.estado_servicio == 'TT'}"
@@ -497,11 +477,9 @@
                                                         title="Terminar Servicio">
                                                         <i class="material-icons">done</i>
                                                     </a>
-
                                                 </td>
                                             </tr>
                                         </tbody>
-
                                         <tfoot>
                                             <tr>
                                                 <th>Est</th>
@@ -522,6 +500,7 @@
                             </div>
                         </div>
                     </div>
+
                     <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog"
                         aria-labelledby="exampleModalLabel" aria-hidden="true">
                         <div class="modal-dialog" role="document">
@@ -572,6 +551,7 @@
                             </div>
                         </div>
                     </div>
+
                     <div class="modal fade" id="exampleModal2" tabindex="-1" role="dialog"
                         aria-labelledby="exampleModalLabel" aria-hidden="true">
                         <div class="modal-dialog" role="document">
@@ -625,68 +605,32 @@
                             </div>
                         </div>
                     </div>
+
                 </div>
             </th:block>
 
             <div th:replace="layaut/layaut :: modales_persona"></div>
         </div>
-        <!-- #END# Exportable Table -->
     </section>
 
     <script th:replace="layaut/layaut :: script_modal_persona"></script>
-    <!-- Jquery Core Js -->
     <script src="../../../../plugins/jquery/jquery.min.js"></script>
-
-    <!-- Bootstrap Core Js -->
     <script src="../../../../plugins/bootstrap/js/bootstrap.js"></script>
-
-    <!-- Select Plugin Js -->
     <script src="../../../../plugins/bootstrap-select/js/bootstrap-select.js"></script>
-
-    <!-- Slimscroll Plugin Js -->
     <script src="../../../../plugins/jquery-slimscroll/jquery.slimscroll.js"></script>
-
-    <!-- Bootstrap Colorpicker Js -->
     <script src="../../../../plugins/bootstrap-colorpicker/js/bootstrap-colorpicker.js"></script>
-
-    <!-- Dropzone Plugin Js -->
     <script src="../../../../plugins/dropzone/dropzone.js"></script>
-
-    <!-- Input Mask Plugin Js -->
     <script src="../../../../plugins/jquery-inputmask/jquery.inputmask.bundle.js"></script>
-
-    <!-- Multi Select Plugin Js -->
     <script src="../../../../plugins/multi-select/js/jquery.multi-select.js"></script>
-
-    <!-- Jquery Spinner Plugin Js -->
     <script src="../../../../plugins/jquery-spinner/js/jquery.spinner.js"></script>
-
-    <!-- Bootstrap Tags Input Plugin Js -->
     <script src="../../../../plugins/bootstrap-tagsinput/bootstrap-tagsinput.js"></script>
-
-    <!-- noUISlider Plugin Js -->
     <script src="../../../../plugins/nouislider/nouislider.js"></script>
-
-    <!-- Bootstrap Notify Plugin Js -->
     <script src="../../../../plugins/bootstrap-notify/bootstrap-notify.js"></script>
-
-    <!-- Waves Effect Plugin Js -->
     <script src="../../../../plugins/node-waves/waves.js"></script>
-
-    <!-- Bootstrap Material Datetime Picker Plugin Js -->
-    <script
-        src="../../../../plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js"></script>
-
-    <!-- Bootstrap Datepicker Plugin Js -->
+    <script src="../../../../plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js"></script>
     <script src="../../../../plugins/bootstrap-datepicker/js/bootstrap-datepicker.js"></script>
-
-    <!-- Autosize Plugin Js -->
     <script src="../../../../plugins/autosize/autosize.js"></script>
-
-    <!-- Moment Plugin Js -->
     <script src="../../../../plugins/momentjs/moment.js"></script>
-
-    <!-- Jquery DataTable Plugin Js -->
     <script src="../../../../plugins/jquery-datatable/jquery.dataTables.js"></script>
     <script src="../../../../plugins/jquery-datatable/skin/bootstrap/js/dataTables.bootstrap.js"></script>
     <script src="../../../../plugins/jquery-datatable/extensions/export/dataTables.buttons.min.js"></script>
@@ -696,26 +640,17 @@
     <script src="../../../../plugins/jquery-datatable/extensions/export/vfs_fonts.js"></script>
     <script src="../../../../plugins/jquery-datatable/extensions/export/buttons.html5.min.js"></script>
     <script src="../../../../plugins/jquery-datatable/extensions/export/buttons.print.min.js"></script>
-
-
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-
-
-    <!-- Morris Plugin Js -->
     <script src="../../../../plugins/raphael/raphael.min.js"></script>
     <script src="../../../../plugins/morrisjs/morris.js"></script>
-
-    <!-- Sparkline Chart Plugin Js -->
     <script src="../../../../plugins/jquery-sparkline/jquery.sparkline.js"></script>
 
-    <!-- Flot Charts Plugin Js -->
     <script src="../../../../plugins/flot-charts/jquery.flot.js"></script>
     <script src="../../../../plugins/flot-charts/jquery.flot.resize.js"></script>
     <script src="../../../../plugins/flot-charts/jquery.flot.pie.js"></script>
     <script src="../../../../plugins/flot-charts/jquery.flot.categories.js"></script>
     <script src="../../../../plugins/flot-charts/jquery.flot.time.js"></script>
 
-    <!-- Custom Js -->
     <script src="../../../../js/admin.js"></script>
     <script src="../../../../js/sweetalert2.min.js"></script>
     <script src="../../../../js/pages/tables/jquery-datatable.js"></script>
@@ -723,43 +658,32 @@
     <script src="../../../../js/pages/forms/advanced-form-elements.js"></script>
     <script src="../../../../js/pages/index.js"></script>
 
-    <!-- Demo Js -->
     <script src="../../../../js/demo.js"></script>
-
-    <!-- Multi Select Plugin Js -->
     <script src="../../../../plugins/multi-select/js/jquery.multi-select.js"></script>
 
-    <!-- Al final de panel.html, DESPUÉS de todos los <script src="..."> externos -->
     <script>
 
-        // ── Año en el footer ────────────────────────────────────────────────────────
         if (document.getElementById("year")) {
             document.getElementById("year").textContent = new Date().getFullYear();
         }
 
-        // ── Apertura del modal principal ─────────────────────────────────────────────
         document.getElementById('abrirModal').addEventListener('click', function () {
             $('#mdModal').modal('show');
         });
 
-        // ── Inicializar Select2 cuando el modal principal SE MUESTRA ─────────────────
-        // (dentro de un modal, Select2 DEBE inicializarse en shown.bs.modal,
-        //  no en document.ready, porque el DOM del modal aún no está visible)
         $('#mdModal').on('shown.bs.modal', function () {
 
-            // Destruir bootstrap-select si la plantilla lo aplicó
             if ($.fn.selectpicker) {
                 try { $('#select_cargo').selectpicker('destroy'); } catch (e) { }
                 try { $('#select_unidad').selectpicker('destroy'); } catch (e) { }
             }
 
-            // Inicializar Select2 solo si no está ya inicializado
             if (!$('#select_cargo').hasClass('select2-hidden-accessible')) {
                 $('#select_cargo').select2({
                     placeholder: "Escriba para buscar Cargo...",
                     allowClear: true,
                     width: '100%',
-                    dropdownParent: $('#mdModal')  // anclar el dropdown al modal
+                    dropdownParent: $('#mdModal')
                 });
             }
 
@@ -773,9 +697,6 @@
             }
         });
 
-        // ── Manejo de z-index para modales anidados ──────────────────────────────────
-        // Cuando se abre un sub-modal (cargo/unidad), elevar su z-index
-        // y crear un backdrop por encima del modal principal
         $(document).on('show.bs.modal', '.modal', function () {
             var zIndex = 1040 + (10 * $('.modal:visible').length);
             $(this).css('z-index', zIndex);
@@ -786,14 +707,12 @@
             }, 0);
         });
 
-        // Cuando se cierra un sub-modal, re-enfocar el modal principal
         $(document).on('hidden.bs.modal', '#modalNuevoCargo, #modalNuevaUnidad', function () {
             if ($('#mdModal').hasClass('in') || $('#mdModal').is(':visible')) {
                 $('body').addClass('modal-open');
             }
         });
 
-        // ── AJAX: guardar Cargo nuevo ────────────────────────────────────────────────
         function guardarCargoAjax() {
             var cod = $("#nuevo_codigo_cargo").val().trim();
             var nom = $("#nuevo_nombre_cargo").val().trim();
@@ -801,11 +720,8 @@
             if (!nom) { alert("El nombre del cargo es obligatorio."); return; }
 
             $.post("/api/add_cargo", { codigo: cod, cargo: nom }, function (data) {
-                // Agregar la nueva opción al Select2 y seleccionarla
                 var nuevaOpcion = new Option(data.cargo, data.id_cargo, true, true);
                 $('#select_cargo').append(nuevaOpcion).trigger('change');
-
-                // Cerrar sub-modal y limpiar campos
                 $("#modalNuevoCargo").modal('hide');
                 $("#nuevo_codigo_cargo").val('');
                 $("#nuevo_nombre_cargo").val('');
@@ -814,7 +730,6 @@
             });
         }
 
-        // ── AJAX: guardar Unidad nueva ───────────────────────────────────────────────
         function guardarUnidadAjax() {
             var nom = $("#nuevo_nombre_unidad").val().trim();
 
@@ -831,25 +746,18 @@
             });
         }
 
-        // ── Modal: Añadir Colaborador (exampleModal) ─────────────────────────────────
-        // data-toggle="modal" data-target="#exampleModal" ya abre el modal automáticamente.
-        // Esta función solo necesita poblar los inputs ocultos.
         function directo(id_servicio, aux) {
             for (var i = 0; i < aux; i++) {
                 $("#id_servicio" + i).val(id_servicio);
             }
-            // NO llamar a $("#Modal").modal("show") — el data-target ya lo hace
         }
 
-        // ── Modal: Seleccionar Tipo de Servicio (exampleModal2) ──────────────────────
         function tipoServicio(id_servicio, aux) {
             for (var i = 0; i < aux; i++) {
                 $("#id_ser" + i).val(id_servicio);
             }
-            // NO llamar a $("#Modal").modal("show") — el data-target ya lo hace
         }
 
-        // ── Invertir orden de filas en tabla "En Proceso" ───────────────────────────
         (function () {
             var tbody = document.getElementById("miTabla2").getElementsByTagName('tbody')[0];
             var rows = Array.prototype.slice.call(tbody.rows);
@@ -858,7 +766,6 @@
             rows.forEach(function (row) { tbody.appendChild(row); });
         })();
 
-        // ── Ordenar tabla "Terminados" por N° de servicio descendente ───────────────
         (function () {
             var tbody = document.getElementById("miTabla3").getElementsByTagName('tbody')[0];
             var rows = Array.prototype.slice.call(tbody.rows);
@@ -873,7 +780,6 @@
             rows.forEach(function (row) { tbody.appendChild(row); });
         })();
 
-        // ── SweetAlert: Autorizar servicio ──────────────────────────────────────────
         function MandarURL(a) {
             swal({
                 title: '¿Desea Autorizar el Servicio?',
@@ -887,7 +793,6 @@
                     "href='../../../../hardware-servicio/validar_servicio/" + a + "'>SI</a>"
             }).then().done();
         }
-
     </script>
 </body>
 

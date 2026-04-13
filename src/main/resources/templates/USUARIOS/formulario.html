@@ -96,43 +96,32 @@
                 contentType: false,  // No establecer el tipo de contenido aquí
                 processData: false,  // No procesar los datos
                 success: function (response) {
-                    if (response === "1" ) {
-                        swal({
-                            title: "Usuario Registrado con Éxito!",
-                            type: "success",
-                            showConfirmButton: true,
-                        }).then(function() {
+                    // Es buena práctica limpiar espacios por si el servidor manda un salto de línea
+                    var resp = response.trim(); 
+
+                    if (resp === "1") {
+                        swal({ title: "Usuario Registrado con Éxito!", type: "success" }).then(function() {
                             cargarTabla();
                             $("#add_Usuario").modal("hide");
                         });
-                        
-                    }else if(response === "2"){
-                        swal({
-                            title: "Alerta!",
-                            text: "La Persona Ingresada No esta Registrado",
-                            type: "info",
-                            showConfirmButton: true
-                        }).then(function(){
+                    } else if (resp === "2") {
+                        swal({ title: "Alerta!", text: "La Persona Ingresada No esta Registrada", type: "info" }).then(function() {
                             $("#add_Usuario").modal("hide");
                         });
-                    }else if(response === "3"){
-                        swal({
-                            title: "Usuario Editado con Éxito!",
-                            type: "success",
-                            showConfirmButton: true,
-                        }).then(function() {
+                    } else if (resp === "3") {
+                        swal({ title: "Usuario Editado con Éxito!", type: "success" }).then(function() {
                             cargarTabla();
+                            $("#add_Usuario").modal("hide");
+                        });
+                    } else if (resp === "error") { 
+                        // 🚀 AHORA SÍ: Capturamos específicamente la validación de duplicidad
+                        swal({ title: "Alerta!", text: "La Persona Ingresada ya Cuenta con un Usuario Activo.", type: "info" }).then(function() {
                             $("#add_Usuario").modal("hide");
                         });
                     } else {
-                        swal({
-                            title: "Alerta!",
-                            text: "La Persona Ingresada ya Cuenta con un Usuario Activo.",
-                            type: "info",
-                            showConfirmButton: true
-                        }).then(function(){
-                            $("#add_Usuario").modal("hide");
-                        });
+                        // 💥 SI LLEGA AQUÍ, ES UN ERROR DEL SERVIDOR (Catch del Java)
+                        console.error("Respuesta del servidor:", resp);
+                        swal({ title: "Error Interno", text: resp, type: "error" });
                     }
                 },
                 error: function (xhr, status, error) {
